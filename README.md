@@ -1,5 +1,7 @@
 # meta-rsi
 
+> **Phase-2 Update (2026-12-07):** Active systems and empirical work has moved to **[Konakonai/geo-rsi-infra](https://github.com/Konakonai/geo-rsi-infra)** — a hardened, OS-sandboxed evaluation kernel (`systemd-run` 4 GB cgroup + `bwrap --unshare-pid --unshare-net --clearenv --ro-bind data`) and mutable policy/tooling layer built from first principles after auditing five public GIS agent benchmarks (`GISAgentBench`, `ScienceAgentBench`, `GABench`, `GeoNatureAgent`, and `Earth-Bench`). On `Qwen4-35B-A3B` across real multi-step geospatial workflows (62 controlled runs, ¥2.99 total), pure text self-reflection gives zero gain (`3/14` vs. `4/14` baseline), while pairing zero-leakage reflection with a generic read-only executable inspector (`inspect_geo.py`) demonstrates a clean 2×2 synergy on Sentinel-2 radiometry (`2/4 → 4/4`, `max_abs_dev = 0.0`, down to 20.6s / ¥0.012). This repository remains archived as the complete Phase-1 (GSB v1/v2 metamorphic-gate) experimental record.
+
 **Recursive self-improvement of LLM agent harnesses under weak verifiers, on executable geospatial analysis.**
 
 A geospatial script can run cleanly, pass a local check, and still be wrong somewhere else on the Earth. A common case is measuring areas in Web Mercator (`EPSG:3857`): near the equator that is almost right, at 60° it is off by a factor of four. A self-improving agent loop that is checked only on easy locations learns such shortcuts and keeps them (*proxy lock-in*).
